@@ -1,16 +1,36 @@
 package cz.cvut.fit.niadp.mvcgame.model.gameobjects;
 
-import cz.cvut.fit.niadp.mvcgame.abstractfactory.IGameObjectsFactory;
+import cz.cvut.fit.niadp.mvcgame.state.DoubleShootingMode;
+import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
+import cz.cvut.fit.niadp.mvcgame.state.SingleShootingMode;
 import cz.cvut.fit.niadp.mvcgame.visitor.IVisitor;
 
+import java.util.List;
+
 public abstract class AbsCannon extends GameObject {
-    protected IGameObjectsFactory gameObjectsFactory;
+    protected IShootingMode shootingMode;
+    protected static final IShootingMode SINGLE_SHOOTING_MODE = new SingleShootingMode();
+    protected static final IShootingMode DOUBLE_SHOOTING_MODE = new DoubleShootingMode();
 
     public abstract void moveUp();
 
     public abstract void moveDown();
 
-    public abstract AbsMissile shoot();
+    public abstract List<AbsMissile> shoot();
+
+    public abstract void primitiveShoot();
+
+    public abstract void aimUp();
+
+    public abstract void aimDown();
+
+    public abstract void powerUp();
+
+    public abstract void powerDown();
+
+    public abstract void toggleShootingMode();
+
+    public abstract void reset();
 
     @Override
     public void acceptVisitor(IVisitor visitor) {

@@ -16,7 +16,12 @@ public class GameObjectsFactoryA implements IGameObjectsFactory {
         return new CannonA(new Position(MvcGameConfig.CANNON_POS_X, MvcGameConfig.CANNON_POS_Y), this);
     }
     @Override
-    public MissileA createMissile() {
-        return new MissileA(new Position(model.getCannonPosition().getX(), model.getCannonPosition().getY()));
+    public MissileA createMissile(double initAngle, int initVelocity) {
+        return new MissileA(
+                new Position(model.getCannonPosition().getX(), model.getCannonPosition().getY()),
+                initAngle,
+                initVelocity,
+                model.getMovingStrategy()
+        );
     }
 }

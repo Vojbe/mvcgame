@@ -1,0 +1,14 @@
+package cz.cvut.fit.niadp.mvcgame.strategy;
+
+import cz.cvut.fit.niadp.mvcgame.model.Vector;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
+
+public class SimpleMovingStrategy implements IMovingStrategy {
+    @Override
+    public void updatePosition(AbsMissile missile) {
+        long time = missile.getAge();
+        int dX = (int) (missile.getInitVelocity() * time * Math.cos(missile.getInitAngle()));
+        int dY = (int) (missile.getInitVelocity() * time * Math.sin(missile.getInitAngle()));
+        missile.move(new Vector(dX, dY));
+    }
+}

@@ -2,9 +2,19 @@ package cz.cvut.fit.niadp.mvcgame.model.gameobjects.a;
 
 import cz.cvut.fit.niadp.mvcgame.model.Position;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
+import cz.cvut.fit.niadp.mvcgame.strategy.IMovingStrategy;
 
 public class MissileA extends AbsMissile {
-    public MissileA(Position position) {
-        this.position = position;
+    private final IMovingStrategy movingStrategy;
+
+    public MissileA(Position initPosition, double initAngle, int initVelocity, IMovingStrategy movingStrategy) {
+        super(initPosition, initAngle, initVelocity);
+        position = initPosition;
+        this.movingStrategy = movingStrategy;
+    }
+
+    @Override
+    public void move() {
+        movingStrategy.updatePosition(this);
     }
 }

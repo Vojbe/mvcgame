@@ -6,12 +6,32 @@ import cz.cvut.fit.niadp.mvcgame.model.Position;
 import cz.cvut.fit.niadp.mvcgame.model.Vector;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
+import cz.cvut.fit.niadp.mvcgame.state.DoubleShootingMode;
+import cz.cvut.fit.niadp.mvcgame.state.SingleShootingMode;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class CannonA extends AbsCannon {
+    private final IGameObjectsFactory gameObjectsFactory;
+    private double angle;
+    private int power;
+    private final List<AbsMissile> shootingBatch;
 
     public CannonA(Position position, IGameObjectsFactory gameObjectsFactory) {
         this.position = position;
         this.gameObjectsFactory = gameObjectsFactory;
+        angle = MvcGameConfig.INIT_ANGLE;
+        power = MvcGameConfig.INIT_POWER;
+        shootingMode = SINGLE_SHOOTING_MODE;
+        shootingBatch = new ArrayList<>();
+    }
+
+    @Override
+    public void reset() {
+        angle = MvcGameConfig.INIT_ANGLE;
+        power = MvcGameConfig.INIT_POWER;
+        shootingMode = SINGLE_SHOOTING_MODE;
     }
 
     @Override
@@ -25,7 +45,43 @@ public class CannonA extends AbsCannon {
     }
 
     @Override
-    public AbsMissile shoot() {
-        return gameObjectsFactory.createMissile();
+    public List<AbsMissile> shoot() {
+        shootingBatch.clear();
+        shootingMode.shoot(this);
+        return shootingBatch;
+    }
+
+    @Override
+    public void primitiveShoot() {
+        shootingBatch.add(gameObjectsFactory.createMissile(angle, power));
+    }
+
+    @Override
+    public void aimUp() {
+        angle -= MvcGameConfig.ANGLE_STEP;
+    }
+
+    @Override
+    public void aimDown() {
+        angle += MvcGameConfig.ANGLE_STEP;
+    }
+
+    @Override
+    public void powerUp() {
+        power += Math.min(MvcGameConfig.MAX_POWER, power + MvcGameConfig.POWER_STEP);
+    }
+
+    @Override
+    public void powerDown() {
+        power -= Math.max(MvcGameConfig.MIN_POWER, power - MvcGameConfig.POWER_STEP);
+    }
+
+    @Override
+    public void toggleShootingMode() {
+        if (shootingMode instanceof SingleShootingMode) {
+            shootingMode = DOUBLE_SHOOTING_MODE;
+        } else if (shootingMode instanceof DoubleShootingMode) {
+            shootingMode = SINGLE_SHOOTING_MODE;
+        }
     }
 }

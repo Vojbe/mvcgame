@@ -8,4 +8,11 @@ public final class MvcGameKeys {
     public static final String DOWN_KEY = "DOWN";
     public static final String SHOOT_KEY = "SPACE";
     public static final String EXIT_KEY = "ESCAPE";
+    public static final String RESET_KEY = "R";
+    public static final String AIM_UP_KEY = "W";
+    public static final String AIM_DOWN_KEY = "S";
+    public static final String POWER_UP_KEY = "F";
+    public static final String POWER_DOWN_KEY = "G";
+    public static final String TOGGLE_MOVING_STRATEGY_KEY = "Q";
+    public static final String TOGGLE_SHOOTING_MODE_KEY = "E";
 }
