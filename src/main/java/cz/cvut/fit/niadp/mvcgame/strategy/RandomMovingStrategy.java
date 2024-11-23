@@ -4,13 +4,13 @@ import cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig;
 import cz.cvut.fit.niadp.mvcgame.model.Vector;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
 
-import java.util.Random;
+import java.security.SecureRandom;
 
 public class RandomMovingStrategy implements IMovingStrategy {
-    private final Random random;
+    private final SecureRandom random;
 
     public RandomMovingStrategy() {
-        random = new Random();
+        random = new SecureRandom();
     }
 
     @Override
