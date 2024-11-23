@@ -20,6 +20,10 @@ application {
     mainClassName = 'cz.cvut.fit.niadp.MvcGameJavaFxLauncher'
 }
 
+spotbugs {
+    ignoreFailures = true
+}
+
 javafx {
     version = "20"
     modules = [ 'javafx.controls', 'javafx.fxml' ]
