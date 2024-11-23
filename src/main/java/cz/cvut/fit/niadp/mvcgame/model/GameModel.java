@@ -2,28 +2,28 @@ package cz.cvut.fit.niadp.mvcgame.model;
 
 import cz.cvut.fit.niadp.mvcgame.abstractfactory.GameObjectsFactoryA;
 import cz.cvut.fit.niadp.mvcgame.abstractfactory.IGameObjectsFactory;
+import cz.cvut.fit.niadp.mvcgame.command.AbstractGameCommand;
 import cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.GameObject;
-import cz.cvut.fit.niadp.mvcgame.observer.IObservable;
 import cz.cvut.fit.niadp.mvcgame.observer.IObserver;
 import cz.cvut.fit.niadp.mvcgame.strategy.IMovingStrategy;
 import cz.cvut.fit.niadp.mvcgame.strategy.RandomMovingStrategy;
 import cz.cvut.fit.niadp.mvcgame.strategy.RealisticMovingStrategy;
 import cz.cvut.fit.niadp.mvcgame.strategy.SimpleMovingStrategy;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.stream.Stream;
 
-public class GameModel implements IObservable {
+public class GameModel implements IGameModel {
     private final AbsCannon cannon;
     private final List<AbsMissile> missiles;
     private final Set<IObserver> observers;
     private IMovingStrategy movingStrategy;
+    private final Queue<AbstractGameCommand> unexecutedCommands;
+    private final Deque<AbstractGameCommand> executedCommands;
 
     public GameModel() {
         IGameObjectsFactory gameObjectsFactory = new GameObjectsFactoryA(this);
@@ -31,10 +31,19 @@ public class GameModel implements IObservable {
         observers = new HashSet<>();
         missiles = new ArrayList<>();
         movingStrategy = new SimpleMovingStrategy();
+        unexecutedCommands = new LinkedBlockingQueue<>();
+        executedCommands = new ArrayDeque<>();
     }
 
     public void update() {
         moveMissiles();
+        executeCommands();
+    }
+
+    private void executeCommands() {
+        while (!unexecutedCommands.isEmpty()) {
+            executedCommands.push(unexecutedCommands.poll().doExecute());
+        }
     }
 
     private void moveMissiles() {
@@ -88,10 +97,6 @@ public class GameModel implements IObservable {
         notifyObservers();
     }
 
-    public List<AbsMissile> getMissiles() {
-        return missiles;
-    }
-
     public void cannonShoot() {
         missiles.addAll(cannon.shoot());
         notifyObservers();
@@ -132,5 +137,37 @@ public class GameModel implements IObservable {
 
     public void toggleShootingMode() {
         cannon.toggleShootingMode();
+    }
+
+    private static class Memento {
+        private int cannonPositionX;
+        private int cannonPositionY;
+        // game snapshot (gameobjects, score, strategy, cannon state)
+    }
+
+    public Object createMemento() {
+        Memento gameModelSnapshot = new Memento();
+        gameModelSnapshot.cannonPositionX = cannon.getPosition().getX();
+        gameModelSnapshot.cannonPositionY = cannon.getPosition().getY();
+        return gameModelSnapshot;
+    }
+
+    public void setMemento(Object memento) {
+        Memento gameModelSnapshot = (Memento) memento;
+        cannon.getPosition().setX((gameModelSnapshot).cannonPositionX);
+        cannon.getPosition().setY((gameModelSnapshot).cannonPositionY);
+    }
+
+    @Override
+    public void registerCommand(AbstractGameCommand command) {
+        unexecutedCommands.add(command);
+    }
+
+    @Override
+    public void undoLastCommand() {
+        if (!executedCommands.isEmpty()) {
+            executedCommands.pop().unExecute();
+            notifyObservers();
+        }
     }
 }
