@@ -14,6 +14,11 @@ public class RandomMovingStrategy implements IMovingStrategy {
     }
 
     @Override
+    public String getName() {
+        return "Random";
+    }
+
+    @Override
     public void updatePosition(AbsMissile missile) {
         missile.move(
                 new Vector(

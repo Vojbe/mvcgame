@@ -8,6 +8,8 @@ import cz.cvut.fit.niadp.mvcgame.visitor.IVisitor;
 import java.util.List;
 
 public abstract class AbsCannon extends GameObject {
+    protected double angle;
+    protected int power;
     protected IShootingMode shootingMode;
     protected static final IShootingMode SINGLE_SHOOTING_MODE = new SingleShootingMode();
     protected static final IShootingMode DOUBLE_SHOOTING_MODE = new DoubleShootingMode();
@@ -30,7 +32,17 @@ public abstract class AbsCannon extends GameObject {
 
     public abstract void toggleShootingMode();
 
-    public abstract void reset();
+    public IShootingMode getShootingMode() {
+        return shootingMode;
+    }
+
+    public double getAngle() {
+        return angle;
+    }
+
+    public int getPower() {
+        return power;
+    }
 
     @Override
     public void acceptVisitor(IVisitor visitor) {

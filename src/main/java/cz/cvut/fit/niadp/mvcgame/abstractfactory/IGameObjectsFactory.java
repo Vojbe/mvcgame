@@ -1,10 +1,12 @@
 package cz.cvut.fit.niadp.mvcgame.abstractfactory;
 
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
+import cz.cvut.fit.niadp.mvcgame.model.Position;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.*;
 
 public interface IGameObjectsFactory {
     AbsCannon createCannon();
     AbsMissile createMissile(double initAngle, int initVelocity);
-    // createEnemies() ...
+    AbsGameInfo createGameInfo();
+    AbsEnemy createEnemy(Position position);
+    AbsCollision createCollision(Position position);
 }

@@ -1,8 +1,10 @@
 package cz.cvut.fit.niadp.mvcgame.model;
 
 import cz.cvut.fit.niadp.mvcgame.command.AbstractGameCommand;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.GameObject;
 import cz.cvut.fit.niadp.mvcgame.observer.IObservable;
+import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
 import cz.cvut.fit.niadp.mvcgame.strategy.IMovingStrategy;
 
 import java.util.List;
@@ -12,6 +14,8 @@ public interface IGameModel extends IObservable {
 
     Position getCannonPosition();
 
+    AbsCannon getCannon();
+
     void moveCannonUp();
 
     void moveCannonDown();
@@ -19,8 +23,6 @@ public interface IGameModel extends IObservable {
     void aimCannonUp();
 
     void aimCannonDown();
-
-    void resetCannon();
 
     void cannonPowerUp();
 
@@ -33,6 +35,8 @@ public interface IGameModel extends IObservable {
     IMovingStrategy getMovingStrategy();
 
     void toggleMovingStrategy();
+
+    IShootingMode getShootingMode();
 
     void toggleShootingMode();
 

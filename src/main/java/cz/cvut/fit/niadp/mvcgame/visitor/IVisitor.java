@@ -1,11 +1,15 @@
 package cz.cvut.fit.niadp.mvcgame.visitor;
 
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.*;
 
 public interface IVisitor {
     void visitCannon(AbsCannon cannon);
 
     void visitMissile(AbsMissile missile);
-    // collisions, enemies, gameInfo, ...
+
+    void visitGameInfo(AbsGameInfo gameInfo);
+
+    void visitEnemy(AbsEnemy enemy);
+
+    void visitCollision(AbsCollision collision);
 }

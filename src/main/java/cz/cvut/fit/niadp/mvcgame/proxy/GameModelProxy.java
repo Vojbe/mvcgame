@@ -4,8 +4,10 @@ import cz.cvut.fit.niadp.mvcgame.command.AbstractGameCommand;
 import cz.cvut.fit.niadp.mvcgame.model.GameModel;
 import cz.cvut.fit.niadp.mvcgame.model.IGameModel;
 import cz.cvut.fit.niadp.mvcgame.model.Position;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.GameObject;
 import cz.cvut.fit.niadp.mvcgame.observer.IObserver;
+import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
 import cz.cvut.fit.niadp.mvcgame.strategy.IMovingStrategy;
 
 import java.util.List;
@@ -40,6 +42,11 @@ public class GameModelProxy implements IGameModel {
     @Override
     public Position getCannonPosition() {
         return subject.getCannonPosition();
+    }
+
+    @Override
+    public AbsCannon getCannon() {
+        return subject.getCannon();
     }
 
     @Override
@@ -78,11 +85,6 @@ public class GameModelProxy implements IGameModel {
     }
 
     @Override
-    public void resetCannon() {
-        subject.resetCannon();
-    }
-
-    @Override
     public List<GameObject> getGameObjects() {
         return subject.getGameObjects();
     }
@@ -95,6 +97,11 @@ public class GameModelProxy implements IGameModel {
     @Override
     public void toggleMovingStrategy() {
         subject.toggleMovingStrategy();
+    }
+
+    @Override
+    public IShootingMode getShootingMode() {
+        return subject.getShootingMode();
     }
 
     @Override

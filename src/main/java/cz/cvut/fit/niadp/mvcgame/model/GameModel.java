@@ -4,22 +4,26 @@ import cz.cvut.fit.niadp.mvcgame.abstractfactory.GameObjectsFactoryA;
 import cz.cvut.fit.niadp.mvcgame.abstractfactory.IGameObjectsFactory;
 import cz.cvut.fit.niadp.mvcgame.command.AbstractGameCommand;
 import cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.GameObject;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.*;
 import cz.cvut.fit.niadp.mvcgame.observer.IObserver;
+import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
 import cz.cvut.fit.niadp.mvcgame.strategy.IMovingStrategy;
 import cz.cvut.fit.niadp.mvcgame.strategy.RandomMovingStrategy;
 import cz.cvut.fit.niadp.mvcgame.strategy.RealisticMovingStrategy;
 import cz.cvut.fit.niadp.mvcgame.strategy.SimpleMovingStrategy;
 
+import java.security.SecureRandom;
 import java.util.*;
 import java.util.concurrent.LinkedBlockingQueue;
-import java.util.stream.Stream;
+
+import static cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig.MAX_X;
+import static cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig.MAX_Y;
 
 public class GameModel implements IGameModel {
-    private final AbsCannon cannon;
+    private AbsCannon cannon;
     private final List<AbsMissile> missiles;
+    private List<AbsEnemy> enemies;
+    private final AbsGameInfo gameInfo;
     private final Set<IObserver> observers;
     private IMovingStrategy movingStrategy;
     private final Queue<AbstractGameCommand> unexecutedCommands;
@@ -28,14 +32,17 @@ public class GameModel implements IGameModel {
     public GameModel() {
         IGameObjectsFactory gameObjectsFactory = new GameObjectsFactoryA(this);
         cannon = gameObjectsFactory.createCannon();
-        observers = new HashSet<>();
         missiles = new ArrayList<>();
+        enemies = generateEnemies(gameObjectsFactory);
+        gameInfo = gameObjectsFactory.createGameInfo();
+        observers = new HashSet<>();
         movingStrategy = new SimpleMovingStrategy();
         unexecutedCommands = new LinkedBlockingQueue<>();
         executedCommands = new ArrayDeque<>();
     }
 
     public void update() {
+        gameInfo.setModel(this);
         moveMissiles();
         executeCommands();
     }
@@ -54,7 +61,7 @@ public class GameModel implements IGameModel {
 
     private void destroyMissiles() {
         missiles.removeAll(
-                missiles.stream().filter(missile -> missile.getPosition().getX() > MvcGameConfig.MAX_X || missile.getPosition().getY() > MvcGameConfig.MAX_Y).toList()
+                missiles.stream().filter(missile -> missile.getPosition().getX() > MAX_X || missile.getPosition().getY() > MvcGameConfig.MAX_Y).toList()
         );
     }
 
@@ -62,9 +69,9 @@ public class GameModel implements IGameModel {
         return cannon.getPosition();
     }
 
-    public void resetCannon() {
-        cannon.reset();
-        notifyObservers();
+    @Override
+    public AbsCannon getCannon() {
+        return cannon;
     }
 
     public void moveCannonUp() {
@@ -102,8 +109,23 @@ public class GameModel implements IGameModel {
         notifyObservers();
     }
 
+    public List<AbsEnemy> generateEnemies(IGameObjectsFactory gameObjectsFactory) {
+        List<AbsEnemy> newEnemies = new ArrayList<>();
+        int enemiesNum = new SecureRandom().nextInt(5, 20);
+        for (int i = 0; i < enemiesNum; i++) {
+            int x = new SecureRandom().nextInt(500, MAX_X - 200);
+            int y = new SecureRandom().nextInt(100, MAX_Y - 100);
+            newEnemies.add(gameObjectsFactory.createEnemy(new Position(x, y)));
+        }
+        return newEnemies;
+    }
+
     public List<GameObject> getGameObjects() {
-        return Stream.concat(Stream.of(cannon), missiles.stream()).toList();
+        List<GameObject> objectList = new ArrayList<>(missiles);
+        objectList.addAll(enemies);
+        objectList.add(cannon);
+        objectList.add(gameInfo);
+        return objectList;
     }
 
     @Override
@@ -135,27 +157,34 @@ public class GameModel implements IGameModel {
         }
     }
 
+    public IShootingMode getShootingMode() {
+        return cannon.getShootingMode();
+    }
+
     public void toggleShootingMode() {
         cannon.toggleShootingMode();
     }
 
     private static class Memento {
-        private int cannonPositionX;
-        private int cannonPositionY;
+        private AbsCannon cannon;
+        private List<AbsEnemy> enemies;
+        private IMovingStrategy movingStrategy;
         // game snapshot (gameobjects, score, strategy, cannon state)
     }
 
     public Object createMemento() {
         Memento gameModelSnapshot = new Memento();
-        gameModelSnapshot.cannonPositionX = cannon.getPosition().getX();
-        gameModelSnapshot.cannonPositionY = cannon.getPosition().getY();
+        gameModelSnapshot.cannon = cannon;
+        gameModelSnapshot.enemies = enemies;
+        gameModelSnapshot.movingStrategy = movingStrategy;
         return gameModelSnapshot;
     }
 
     public void setMemento(Object memento) {
         Memento gameModelSnapshot = (Memento) memento;
-        cannon.getPosition().setX((gameModelSnapshot).cannonPositionX);
-        cannon.getPosition().setY((gameModelSnapshot).cannonPositionY);
+        cannon = gameModelSnapshot.cannon;
+        enemies = gameModelSnapshot.enemies;
+        movingStrategy = gameModelSnapshot.movingStrategy;
     }
 
     @Override

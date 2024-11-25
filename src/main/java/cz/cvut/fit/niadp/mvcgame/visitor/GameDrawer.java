@@ -1,8 +1,6 @@
 package cz.cvut.fit.niadp.mvcgame.visitor;
 
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.GameObject;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.*;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -24,6 +22,21 @@ public class GameDrawer implements IVisitor {
     @Override
     public void visitMissile(AbsMissile missile) {
         drawGameObject(missile, MISSILE_RESOURCE);
+    }
+
+    @Override
+    public void visitGameInfo(AbsGameInfo gameInfo) {
+        graphicsContext.fillText(gameInfo.getInfo(), gameInfo.getPosition().getX(), gameInfo.getPosition().getY());
+    }
+
+    @Override
+    public void visitEnemy(AbsEnemy enemy) {
+        drawGameObject(enemy, enemy.getImageResource());
+    }
+
+    @Override
+    public void visitCollision(AbsCollision collision) {
+        drawGameObject(collision, collision.getImageResource());
     }
 
     private void drawGameObject(GameObject gameObject, String resource) {

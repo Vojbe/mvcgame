@@ -1,10 +1,13 @@
 package cz.cvut.fit.niadp.mvcgame.abstractfactory;
 
-import cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig;
 import cz.cvut.fit.niadp.mvcgame.model.IGameModel;
 import cz.cvut.fit.niadp.mvcgame.model.Position;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.a.CannonA;
-import cz.cvut.fit.niadp.mvcgame.model.gameobjects.a.MissileA;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCollision;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsEnemy;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsGameInfo;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.a.*;
+
+import static cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig.*;
 
 public class GameObjectsFactoryA implements IGameObjectsFactory {
     private final IGameModel model;
@@ -15,7 +18,7 @@ public class GameObjectsFactoryA implements IGameObjectsFactory {
 
     @Override
     public CannonA createCannon() {
-        return new CannonA(new Position(MvcGameConfig.CANNON_POS_X, MvcGameConfig.CANNON_POS_Y), this);
+        return new CannonA(new Position(CANNON_POS_X, CANNON_POS_Y), this);
     }
 
     @Override
@@ -26,5 +29,20 @@ public class GameObjectsFactoryA implements IGameObjectsFactory {
                 initVelocity,
                 model.getMovingStrategy()
         );
+    }
+
+    @Override
+    public AbsGameInfo createGameInfo() {
+        return new GameInfoA(model);
+    }
+
+    @Override
+    public AbsEnemy createEnemy(Position position) {
+        return new EnemyA(position);
+    }
+
+    @Override
+    public AbsCollision createCollision(Position position) {
+        return new CollisionA(position);
     }
 }
