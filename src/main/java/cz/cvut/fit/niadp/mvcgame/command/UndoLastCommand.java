@@ -4,7 +4,7 @@ import cz.cvut.fit.niadp.mvcgame.model.IGameModel;
 
 public class UndoLastCommand extends AbstractGameCommand {
     public UndoLastCommand(IGameModel model) {
-        this.model = model;
+        super(model);
     }
 
     @Override

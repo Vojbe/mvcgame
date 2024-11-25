@@ -4,7 +4,7 @@ import cz.cvut.fit.niadp.mvcgame.model.IGameModel;
 
 public class AimCannonUpCommand extends AbstractGameCommand {
     public AimCannonUpCommand(IGameModel model) {
-        this.model = model;
+        super(model);
     }
 
     @Override

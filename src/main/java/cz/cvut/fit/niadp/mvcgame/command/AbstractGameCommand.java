@@ -3,8 +3,12 @@ package cz.cvut.fit.niadp.mvcgame.command;
 import cz.cvut.fit.niadp.mvcgame.model.IGameModel;
 
 public abstract class AbstractGameCommand {
-    IGameModel model;
+    final IGameModel model;
     Object memento;
+
+    protected AbstractGameCommand(IGameModel model) {
+        this.model = model;
+    }
 
     protected abstract void execute();
 

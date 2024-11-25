@@ -29,6 +29,8 @@ public class GameModel implements IGameModel {
     private final Queue<AbstractGameCommand> unexecutedCommands;
     private final Deque<AbstractGameCommand> executedCommands;
 
+    private static final SecureRandom RANDOM = new SecureRandom();
+
     public GameModel() {
         IGameObjectsFactory gameObjectsFactory = new GameObjectsFactoryA(this);
         cannon = gameObjectsFactory.createCannon();
@@ -111,10 +113,10 @@ public class GameModel implements IGameModel {
 
     public List<AbsEnemy> generateEnemies(IGameObjectsFactory gameObjectsFactory) {
         List<AbsEnemy> newEnemies = new ArrayList<>();
-        int enemiesNum = new SecureRandom().nextInt(5, 20);
+        int enemiesNum = RANDOM.nextInt(5, 20);
         for (int i = 0; i < enemiesNum; i++) {
-            int x = new SecureRandom().nextInt(500, MAX_X - 200);
-            int y = new SecureRandom().nextInt(100, MAX_Y - 100);
+            int x = RANDOM.nextInt(500, MAX_X - 200);
+            int y = RANDOM.nextInt(100, MAX_Y - 100);
             newEnemies.add(gameObjectsFactory.createEnemy(new Position(x, y)));
         }
         return newEnemies;

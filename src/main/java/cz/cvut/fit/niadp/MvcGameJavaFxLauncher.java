@@ -9,8 +9,11 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 import cz.cvut.fit.niadp.mvcgame.MvcGame;
+
+import static cz.cvut.fit.niadp.mvcgame.config.MvcGameKeys.EXIT_KEY;
 
 public class MvcGameJavaFxLauncher extends Application {
 
@@ -26,26 +29,30 @@ public class MvcGameJavaFxLauncher extends Application {
         String winTitle = theMvcGame.getWindowTitle();
         int winWidth = theMvcGame.getWindowWidth();
         int winHeight = theMvcGame.getWindowHeight();
-        stage.setTitle( winTitle );
+        stage.setTitle(winTitle);
         Group root = new Group();
-        Scene theScene = new Scene( root );
-        stage.setScene( theScene );
-        Canvas canvas = new Canvas( winWidth, winHeight );
-        root.getChildren().add( canvas );
+        Scene theScene = new Scene(root);
+        stage.setScene(theScene);
+        Canvas canvas = new Canvas(winWidth, winHeight);
+        root.getChildren().add(canvas);
         GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
         ArrayList<String> pressedKeysCodes = new ArrayList<>();
         theScene.setOnKeyPressed(
                 e -> {
                     String code = e.getCode().toString();
                     // only add once... prevent duplicates
-                    if (!pressedKeysCodes.contains(code))
+                    if (!pressedKeysCodes.contains(code)) {
+                        if (Objects.equals(code, EXIT_KEY)) {
+                            stage.close();
+                        }
                         pressedKeysCodes.add(code);
+                    }
                 }
         );
         theScene.setOnKeyReleased(
                 e -> {
                     String code = e.getCode().toString();
-                    pressedKeysCodes.remove( code );
+                    pressedKeysCodes.remove(code);
                 }
         );
         // the game-loop
