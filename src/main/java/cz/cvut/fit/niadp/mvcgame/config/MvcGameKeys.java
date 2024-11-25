@@ -8,7 +8,6 @@ public final class MvcGameKeys {
     public static final String DOWN_KEY = "DOWN";
     public static final String SHOOT_KEY = "SPACE";
     public static final String EXIT_KEY = "ESCAPE";
-    public static final String RESET_KEY = "R";
     public static final String STORE_GAME_SNAPSHOT_KEY = "X";
     public static final String RESTORE_GAME_SNAPSHOT_KEY = "C";
     public static final String UNDO_LAST_COMMAND = "Y";
