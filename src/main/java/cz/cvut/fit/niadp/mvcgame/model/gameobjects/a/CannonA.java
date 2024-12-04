@@ -1,7 +1,6 @@
 package cz.cvut.fit.niadp.mvcgame.model.gameobjects.a;
 
 import cz.cvut.fit.niadp.mvcgame.abstractfactory.IGameObjectsFactory;
-import cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig;
 import cz.cvut.fit.niadp.mvcgame.model.Position;
 import cz.cvut.fit.niadp.mvcgame.model.Vector;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
@@ -27,14 +26,23 @@ public class CannonA extends AbsCannon {
         shootingBatch = new ArrayList<>();
     }
 
+    private CannonA(CannonA cannonA) {
+        this.position = new Position(cannonA.position.getX(), cannonA.position.getY());
+        this.gameObjectsFactory = cannonA.gameObjectsFactory;
+        angle = cannonA.angle;
+        power = cannonA.power;
+        shootingMode = cannonA.shootingMode;
+        shootingBatch = new ArrayList<>();
+    }
+
     @Override
     public void moveUp() {
-        move(new Vector(0, -1 * MvcGameConfig.MOVE_STEP));
+        move(new Vector(0, -1 * MOVE_STEP));
     }
 
     @Override
     public void moveDown() {
-        move(new Vector(0, MvcGameConfig.MOVE_STEP));
+        move(new Vector(0, MOVE_STEP));
     }
 
     @Override
@@ -76,5 +84,10 @@ public class CannonA extends AbsCannon {
         } else if (shootingMode instanceof DoubleShootingMode) {
             shootingMode = SINGLE_SHOOTING_MODE;
         }
+    }
+
+    @Override
+    public AbsCannon copy() {
+        return new CannonA(this);
     }
 }

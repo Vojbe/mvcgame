@@ -14,4 +14,9 @@ public class EnemyA extends AbsEnemy {
     public String getImageResource() {
         return ENEMY_A_RESOURCE;
     }
+
+    @Override
+    public AbsEnemy copy() {
+        return new EnemyA(getPosition());
+    }
 }

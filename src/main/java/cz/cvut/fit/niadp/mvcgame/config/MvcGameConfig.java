@@ -17,4 +17,6 @@ public final class MvcGameConfig {
     public static final int MAGIC_TIME_CONST = 100;
     public static final int MIN_POWER = 1;
     public static final int MAX_POWER = 50;
+    public static final int HIT_RANGE = 50;
+    public static final long COLLISION_LIFETIME = 1500;
 }

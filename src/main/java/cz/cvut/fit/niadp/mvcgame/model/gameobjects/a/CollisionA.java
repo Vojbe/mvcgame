@@ -14,4 +14,9 @@ public class CollisionA extends AbsCollision {
     public String getImageResource() {
         return COLLISION_A_RESOURCE;
     }
+
+    @Override
+    public CollisionA copy() {
+        return new CollisionA(getPosition());
+    }
 }

@@ -1,5 +1,6 @@
 package cz.cvut.fit.niadp.mvcgame.model.gameobjects;
 
+import cz.cvut.fit.niadp.mvcgame.prototype.IPrototype;
 import cz.cvut.fit.niadp.mvcgame.state.DoubleShootingMode;
 import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
 import cz.cvut.fit.niadp.mvcgame.state.SingleShootingMode;
@@ -7,7 +8,7 @@ import cz.cvut.fit.niadp.mvcgame.visitor.IVisitor;
 
 import java.util.List;
 
-public abstract class AbsCannon extends GameObject {
+public abstract class AbsCannon extends GameObject implements IPrototype {
     protected double angle;
     protected int power;
     protected IShootingMode shootingMode;
@@ -43,6 +44,9 @@ public abstract class AbsCannon extends GameObject {
     public int getPower() {
         return power;
     }
+
+    @Override
+    public abstract AbsCannon copy();
 
     @Override
     public void acceptVisitor(IVisitor visitor) {

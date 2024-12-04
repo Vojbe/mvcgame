@@ -51,7 +51,7 @@ public class GameController {
                     CareTaker.getInstance().restoreMemento();
                     break;
                 case MvcGameKeys.UNDO_LAST_COMMAND:
-                    model.registerCommand(new UndoLastCommand(model));
+                    model.undoLastCommand();
                     break;
                 default:
                     //nothing

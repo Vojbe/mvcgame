@@ -40,6 +40,11 @@ public class GameModelProxy implements IGameModel {
     }
 
     @Override
+    public int getScore() {
+        return subject.getScore();
+    }
+
+    @Override
     public Position getCannonPosition() {
         return subject.getCannonPosition();
     }

@@ -12,6 +12,8 @@ import java.util.List;
 public interface IGameModel extends IObservable {
     void update();
 
+    int getScore();
+
     Position getCannonPosition();
 
     AbsCannon getCannon();
