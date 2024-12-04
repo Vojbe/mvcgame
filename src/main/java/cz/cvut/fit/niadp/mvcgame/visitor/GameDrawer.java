@@ -1,17 +1,16 @@
 package cz.cvut.fit.niadp.mvcgame.visitor;
 
+import cz.cvut.fit.niadp.mvcgame.bridge.IGameGraphics;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.*;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 
 import static cz.cvut.fit.niadp.mvcgame.config.MvcGameResources.CANNON_RESOURCE;
 import static cz.cvut.fit.niadp.mvcgame.config.MvcGameResources.MISSILE_RESOURCE;
 
 public class GameDrawer implements IVisitor {
-    private GraphicsContext graphicsContext;
+    private IGameGraphics gameGraphics;
 
-    public void setGraphicsContext(GraphicsContext graphicsContext) {
-        this.graphicsContext = graphicsContext;
+    public void setGraphicsContext(IGameGraphics gameGraphics) {
+        this.gameGraphics = gameGraphics;
     }
 
     @Override
@@ -26,7 +25,7 @@ public class GameDrawer implements IVisitor {
 
     @Override
     public void visitGameInfo(AbsGameInfo gameInfo) {
-        graphicsContext.fillText(gameInfo.getInfo(), gameInfo.getPosition().getX(), gameInfo.getPosition().getY());
+        gameGraphics.drawText(gameInfo.getInfo(), gameInfo.getPosition());
     }
 
     @Override
@@ -40,6 +39,6 @@ public class GameDrawer implements IVisitor {
     }
 
     private void drawGameObject(GameObject gameObject, String resource) {
-        graphicsContext.drawImage(new Image(resource), gameObject.getPosition().getX(), gameObject.getPosition().getY());
+        gameGraphics.drawImage(resource, gameObject.getPosition());
     }
 }

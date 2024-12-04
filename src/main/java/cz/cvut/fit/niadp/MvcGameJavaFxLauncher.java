@@ -1,5 +1,8 @@
 package cz.cvut.fit.niadp;
 
+import cz.cvut.fit.niadp.mvcgame.bridge.GameGraphics;
+import cz.cvut.fit.niadp.mvcgame.bridge.IGameGraphics;
+import cz.cvut.fit.niadp.mvcgame.bridge.JavaFxGraphics;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -36,6 +39,7 @@ public class MvcGameJavaFxLauncher extends Application {
         Canvas canvas = new Canvas(winWidth, winHeight);
         root.getChildren().add(canvas);
         GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
+        IGameGraphics gameGraphics = new GameGraphics(new JavaFxGraphics(graphicsContext));
         ArrayList<String> pressedKeysCodes = new ArrayList<>();
         theScene.setOnKeyPressed(
                 e -> {
@@ -56,7 +60,7 @@ public class MvcGameJavaFxLauncher extends Application {
                 }
         );
         // the game-loop
-        theMvcGame.setGraphicsContext(graphicsContext);
+        theMvcGame.setGraphicsContext(gameGraphics);
         new AnimationTimer() {
             public void handle(long currentNanoTime) {
                 theMvcGame.processPressedKeys(pressedKeysCodes);
@@ -68,5 +72,4 @@ public class MvcGameJavaFxLauncher extends Application {
     public static void main(String[] args) {
         launch();
     }
-
 }
