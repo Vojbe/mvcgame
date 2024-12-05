@@ -28,7 +28,7 @@ public abstract class AbsGameInfo extends GameObject {
                 "Power: " + model.getCannon().getPower() + " - " + POWER_UP_KEY + " / " + POWER_DOWN_KEY + "\n" +
                 "Shooting mode: " + model.getShootingMode().getName() + " - " + TOGGLE_SHOOTING_MODE_KEY + "\n" +
                 "Moving mode: " + model.getMovingStrategy().getName() + " - " + TOGGLE_MOVING_STRATEGY_KEY + "\n" +
-                "Score: " + model.getScore() + " - " + "Missiles Fires: " + model.getCannon().getMissilesFired() + "\n" +
+                "Score: " + model.getScore() + " - " + "Missiles Fired: " + model.getCannon().getMissilesFired() + "\n" +
                 "Exit - " + EXIT_KEY + "\n";
     }
 

@@ -7,6 +7,7 @@ import org.junit.Test;
 import static cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig.MOVE_STEP;
 
 public class GameModelBasicTest {
+
     @Test
     public void undoLastCommandTest() {
         IGameModel gameModel = new GameModel();

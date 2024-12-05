@@ -6,15 +6,15 @@ import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
 
 import java.util.List;
 
-import static cz.cvut.fit.niadp.mvcgame.config.MvcGameResources.ENEMY_B_RESOURCE;
-import static cz.cvut.fit.niadp.mvcgame.config.MvcGameResources.ENEMY_B_RESOURCE_DMG;
+import static cz.cvut.fit.niadp.mvcgame.config.MvcGameResources.ENEMY_A_STRONG_RESOURCE;
+import static cz.cvut.fit.niadp.mvcgame.config.MvcGameResources.ENEMY_A_STRONG_RESOURCE_DMG;
 
 public class EnemyStrongA extends AbsEnemy {
     private String imageResource;
 
     public EnemyStrongA(Position position) {
         super(position);
-        imageResource = ENEMY_B_RESOURCE;
+        imageResource = ENEMY_A_STRONG_RESOURCE;
     }
 
     @Override
@@ -23,10 +23,10 @@ public class EnemyStrongA extends AbsEnemy {
         {
             if (isHit(missile.getPosition())) {
                 missile.getPosition().setX(-1);
-                if (imageResource.equals(ENEMY_B_RESOURCE)) {
-                    imageResource = ENEMY_B_RESOURCE_DMG;
+                if (imageResource.equals(ENEMY_A_STRONG_RESOURCE)) {
+                    imageResource = ENEMY_A_STRONG_RESOURCE_DMG;
                 } else {
-                    return imageResource.equals(ENEMY_B_RESOURCE_DMG);
+                    return imageResource.equals(ENEMY_A_STRONG_RESOURCE_DMG);
                 }
             }
             return false;

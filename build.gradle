@@ -13,7 +13,7 @@ repositories {
 dependencies {
     implementation 'junit:junit:4.13.2'
     implementation 'org.openjfx:javafx-controls:20'
-    testImplementation 'org.jmockit:jmockit:1.49'
+    testImplementation 'org.mockito:mockito-core:3.+'
 }
 
 application {
@@ -26,7 +26,7 @@ spotbugs {
 
 javafx {
     version = "20"
-    modules = [ 'javafx.controls', 'javafx.fxml' ]
+    modules = ['javafx.controls', 'javafx.fxml']
 }
 
 java {
@@ -35,5 +35,5 @@ java {
 }
 
 test {
-    jvmArgs "-javaagent:${classpath.find { it.name.contains("jmockit") }.absolutePath}"
+    useJUnit()
 }
