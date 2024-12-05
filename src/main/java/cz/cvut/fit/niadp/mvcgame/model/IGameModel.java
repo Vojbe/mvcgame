@@ -2,6 +2,7 @@ package cz.cvut.fit.niadp.mvcgame.model;
 
 import cz.cvut.fit.niadp.mvcgame.command.AbstractGameCommand;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.GameObject;
 import cz.cvut.fit.niadp.mvcgame.observer.IObservable;
 import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
@@ -31,6 +32,8 @@ public interface IGameModel extends IObservable {
     void cannonPowerDown();
 
     void cannonShoot();
+
+    List<AbsMissile> getMissiles();
 
     List<GameObject> getGameObjects();
 

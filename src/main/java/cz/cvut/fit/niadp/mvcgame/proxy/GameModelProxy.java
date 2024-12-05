@@ -5,6 +5,7 @@ import cz.cvut.fit.niadp.mvcgame.model.GameModel;
 import cz.cvut.fit.niadp.mvcgame.model.IGameModel;
 import cz.cvut.fit.niadp.mvcgame.model.Position;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
+import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.GameObject;
 import cz.cvut.fit.niadp.mvcgame.observer.IObserver;
 import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
@@ -32,6 +33,11 @@ public class GameModelProxy implements IGameModel {
     @Override
     public void notifyObservers() {
         subject.notifyObservers();
+    }
+
+    @Override
+    public List<AbsMissile> getMissiles() {
+        return subject.getMissiles();
     }
 
     @Override

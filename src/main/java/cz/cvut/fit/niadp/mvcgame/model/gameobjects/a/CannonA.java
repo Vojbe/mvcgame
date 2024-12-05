@@ -22,6 +22,7 @@ public class CannonA extends AbsCannon {
         this.gameObjectsFactory = gameObjectsFactory;
         angle = INIT_ANGLE;
         power = INIT_POWER;
+        missilesFired = 0;
         shootingMode = SINGLE_SHOOTING_MODE;
         shootingBatch = new ArrayList<>();
     }
@@ -55,6 +56,7 @@ public class CannonA extends AbsCannon {
     @Override
     public void primitiveShoot() {
         shootingBatch.add(gameObjectsFactory.createMissile(angle, power));
+        missilesFired++;
     }
 
     @Override

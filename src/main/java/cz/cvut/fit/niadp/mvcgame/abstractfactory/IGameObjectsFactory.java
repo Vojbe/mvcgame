@@ -8,5 +8,6 @@ public interface IGameObjectsFactory {
     AbsMissile createMissile(double initAngle, int initVelocity);
     AbsGameInfo createGameInfo();
     AbsEnemy createEnemy(Position position);
+    AbsEnemy createStrongEnemy(Position position);
     AbsCollision createCollision(Position position);
 }

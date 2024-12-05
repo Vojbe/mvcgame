@@ -2,8 +2,11 @@ package cz.cvut.fit.niadp.mvcgame.model;
 
 import cz.cvut.fit.niadp.mvcgame.abstractfactory.GameObjectsFactoryA;
 import cz.cvut.fit.niadp.mvcgame.abstractfactory.IGameObjectsFactory;
+import cz.cvut.fit.niadp.mvcgame.builder.ArmyDirector;
+import cz.cvut.fit.niadp.mvcgame.builder.EasyArmyBuilder;
+import cz.cvut.fit.niadp.mvcgame.builder.HardArmyBuilder;
+import cz.cvut.fit.niadp.mvcgame.builder.IArmyBuilder;
 import cz.cvut.fit.niadp.mvcgame.command.AbstractGameCommand;
-import cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig;
 import cz.cvut.fit.niadp.mvcgame.iterator.IMovingStrategyIterator;
 import cz.cvut.fit.niadp.mvcgame.iterator.MovingStrategyIterator;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.*;
@@ -11,17 +14,17 @@ import cz.cvut.fit.niadp.mvcgame.observer.IObserver;
 import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
 import cz.cvut.fit.niadp.mvcgame.strategy.IMovingStrategy;
 
-import java.security.SecureRandom;
 import java.util.*;
 import java.util.concurrent.LinkedBlockingQueue;
 
-import static cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig.MAX_X;
-import static cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig.MAX_Y;
+import static cz.cvut.fit.niadp.mvcgame.config.MvcGameConfig.*;
 
 public class GameModel implements IGameModel {
     private final IGameObjectsFactory gameObjectsFactory;
     private AbsCannon cannon;
     private final List<AbsMissile> missiles;
+    private IArmyBuilder armyBuilder;
+    private final ArmyDirector armyDirector;
     private List<AbsEnemy> enemies;
     private List<AbsCollision> collisions;
     private final AbsGameInfo gameInfo;
@@ -31,15 +34,17 @@ public class GameModel implements IGameModel {
     private final Queue<AbstractGameCommand> unexecutedCommands;
     private final Deque<AbstractGameCommand> executedCommands;
     private int score;
-
-    private static final SecureRandom RANDOM = new SecureRandom();
+    private boolean hard;
 
     public GameModel() {
         gameObjectsFactory = new GameObjectsFactoryA(this);
         cannon = gameObjectsFactory.createCannon();
         missiles = new ArrayList<>();
         collisions = new ArrayList<>();
-        enemies = generateEnemies(gameObjectsFactory);
+        armyBuilder = new EasyArmyBuilder(gameObjectsFactory);
+        armyDirector = new ArmyDirector(armyBuilder);
+        armyDirector.makeArmy();
+        enemies = armyBuilder.getArmy();
         gameInfo = gameObjectsFactory.createGameInfo();
         observers = new HashSet<>();
         movingStrategyIterator = new MovingStrategyIterator();
@@ -47,6 +52,7 @@ public class GameModel implements IGameModel {
         unexecutedCommands = new LinkedBlockingQueue<>();
         executedCommands = new ArrayDeque<>();
         score = 0;
+        hard = false;
     }
 
     public void update() {
@@ -59,6 +65,11 @@ public class GameModel implements IGameModel {
         while (!unexecutedCommands.isEmpty()) {
             executedCommands.push(unexecutedCommands.poll().doExecute());
         }
+    }
+
+    @Override
+    public List<AbsMissile> getMissiles() {
+        return missiles;
     }
 
     private void moveMissiles() {
@@ -74,24 +85,36 @@ public class GameModel implements IGameModel {
     }
 
     private void destroyEnemies() {
-        List <AbsEnemy> toDestroy = new ArrayList<>();
+        List<AbsEnemy> toDestroy = new ArrayList<>();
         enemies.forEach(enemy -> {
-            if (enemy.isDestroyed(missiles)) {
+            int num = enemy.isDestroyed(missiles);
+            if (num != 0) {
                 toDestroy.add(enemy);
                 collisions.add(gameObjectsFactory.createCollision(enemy.getPosition()));
-                score += 100;
+                score += num;
             }
         });
 
         enemies.removeAll(toDestroy);
         if (enemies.isEmpty()) {
-            enemies = generateEnemies(gameObjectsFactory);
+            if (!hard) {
+                hard = true;
+                armyBuilder = new HardArmyBuilder(gameObjectsFactory);
+                armyDirector.setArmyBuilder(armyBuilder);
+            }
+            armyDirector.makeArmy();
+            enemies = armyBuilder.getArmy();
         }
     }
 
     private void destroyMissiles() {
         missiles.removeAll(
-                missiles.stream().filter(missile -> missile.getPosition().getX() > MAX_X || missile.getPosition().getY() > MvcGameConfig.MAX_Y).toList()
+                missiles.stream().filter(
+                        missile -> missile.getPosition().getX() > MAX_X ||
+                                missile.getPosition().getY() > MAX_Y ||
+                                missile.getPosition().getX() < MIN_X ||
+                                missile.getPosition().getY() < MIN_Y
+                ).toList()
         );
     }
 
@@ -142,17 +165,6 @@ public class GameModel implements IGameModel {
     public void cannonShoot() {
         missiles.addAll(cannon.shoot());
         notifyObservers();
-    }
-
-    public List<AbsEnemy> generateEnemies(IGameObjectsFactory gameObjectsFactory) {
-        List<AbsEnemy> newEnemies = new ArrayList<>();
-        int enemiesNum = RANDOM.nextInt(5, 20);
-        for (int i = 0; i < enemiesNum; i++) {
-            int x = RANDOM.nextInt(500, MAX_X - 200);
-            int y = RANDOM.nextInt(400, MAX_Y - 100);
-            newEnemies.add(gameObjectsFactory.createEnemy(new Position(x, y)));
-        }
-        return newEnemies;
     }
 
     public List<GameObject> getGameObjects() {

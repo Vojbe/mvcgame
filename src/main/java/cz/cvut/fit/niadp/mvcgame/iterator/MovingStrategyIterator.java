@@ -1,9 +1,6 @@
 package cz.cvut.fit.niadp.mvcgame.iterator;
 
-import cz.cvut.fit.niadp.mvcgame.strategy.IMovingStrategy;
-import cz.cvut.fit.niadp.mvcgame.strategy.RandomMovingStrategy;
-import cz.cvut.fit.niadp.mvcgame.strategy.RealisticMovingStrategy;
-import cz.cvut.fit.niadp.mvcgame.strategy.SimpleMovingStrategy;
+import cz.cvut.fit.niadp.mvcgame.strategy.*;
 
 public class MovingStrategyIterator implements IMovingStrategyIterator {
     IMovingStrategy currentStrategy;
@@ -19,6 +16,8 @@ public class MovingStrategyIterator implements IMovingStrategyIterator {
         } else if (currentStrategy instanceof RealisticMovingStrategy) {
             currentStrategy = new RandomMovingStrategy();
         } else if (currentStrategy instanceof RandomMovingStrategy) {
+            currentStrategy = new OscillatingMovingStrategy();
+        } else if (currentStrategy instanceof OscillatingMovingStrategy) {
             currentStrategy = new SimpleMovingStrategy();
         }
 

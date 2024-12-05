@@ -42,6 +42,11 @@ public class GameObjectsFactoryA implements IGameObjectsFactory {
     }
 
     @Override
+    public AbsEnemy createStrongEnemy(Position position) {
+        return new EnemyStrongA(position);
+    }
+
+    @Override
     public AbsCollision createCollision(Position position) {
         return new CollisionA(position);
     }
