@@ -2,9 +2,15 @@ image: gradle:alpine
 
 stages:
   - build
+  - test
 
 build:
   stage: build
   script:
     - gradle clean build
     - gradle sonar -Dsonar.projectKey=mvcgame-ni-adp-2024benesvo7 -Dsonar.projectName=mvcgame-ni-adp-2024benesvo7 -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN
+
+test:
+  stage: test
+  script:
+    - gradle test
