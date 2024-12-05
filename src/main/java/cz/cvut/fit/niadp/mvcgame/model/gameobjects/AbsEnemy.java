@@ -14,8 +14,8 @@ public abstract class AbsEnemy extends GameObject implements IPrototype {
     }
 
     protected boolean isHit(Position position) {
-        if (position.getX() < (this.position.getX() + HIT_RANGE) && position.getX() > (this.position.getX() - HIT_RANGE)) {
-            return position.getY() < (this.position.getY() + HIT_RANGE) && position.getY() > (this.position.getY() - HIT_RANGE);
+        if (position.getX() <= (this.position.getX() + HIT_RANGE) && position.getX() >= (this.position.getX() - HIT_RANGE)) {
+            return position.getY() <= (this.position.getY() + HIT_RANGE) && position.getY() >= (this.position.getY() - HIT_RANGE);
         }
         return false;
     }

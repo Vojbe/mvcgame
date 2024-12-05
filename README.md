@@ -10,7 +10,7 @@ Semestrální práce v rámci předmětu NI-ADP
 
 ## Funkcionality navíc
 
-- Obtížní nepřátelé, který jsou na dvě rány
+- Obtížní nepřátelé, které je nutné trefit dvakrát
 - Oscilující strategie pohybu střely
 
 ## Nepovinná část

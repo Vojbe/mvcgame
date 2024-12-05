@@ -32,6 +32,7 @@ public class CannonA extends AbsCannon {
         this.gameObjectsFactory = cannonA.gameObjectsFactory;
         angle = cannonA.angle;
         power = cannonA.power;
+        missilesFired = cannonA.missilesFired;
         shootingMode = cannonA.shootingMode;
         shootingBatch = new ArrayList<>();
     }
