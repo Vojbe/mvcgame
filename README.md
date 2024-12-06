@@ -12,6 +12,7 @@ Semestrální práce v rámci předmětu NI-ADP
 
 - Obtížní nepřátelé, které je nutné trefit dvakrát
 - Oscilující strategie pohybu střely
+- Rapidní mód střelby
 
 ## Nepovinná část
 

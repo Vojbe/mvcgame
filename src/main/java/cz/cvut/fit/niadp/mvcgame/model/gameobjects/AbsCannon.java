@@ -3,6 +3,7 @@ package cz.cvut.fit.niadp.mvcgame.model.gameobjects;
 import cz.cvut.fit.niadp.mvcgame.prototype.IPrototype;
 import cz.cvut.fit.niadp.mvcgame.state.DoubleShootingMode;
 import cz.cvut.fit.niadp.mvcgame.state.IShootingMode;
+import cz.cvut.fit.niadp.mvcgame.state.RapidShootingMode;
 import cz.cvut.fit.niadp.mvcgame.state.SingleShootingMode;
 import cz.cvut.fit.niadp.mvcgame.visitor.IVisitor;
 
@@ -15,6 +16,7 @@ public abstract class AbsCannon extends GameObject implements IPrototype {
     protected IShootingMode shootingMode;
     protected static final IShootingMode SINGLE_SHOOTING_MODE = new SingleShootingMode();
     protected static final IShootingMode DOUBLE_SHOOTING_MODE = new DoubleShootingMode();
+    protected static final IShootingMode RAPID_SHOOTING_MODE = new RapidShootingMode();
 
     public abstract void moveUp();
 

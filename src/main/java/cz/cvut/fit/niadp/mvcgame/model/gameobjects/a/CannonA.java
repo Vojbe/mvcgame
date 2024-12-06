@@ -6,6 +6,7 @@ import cz.cvut.fit.niadp.mvcgame.model.Vector;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsCannon;
 import cz.cvut.fit.niadp.mvcgame.model.gameobjects.AbsMissile;
 import cz.cvut.fit.niadp.mvcgame.state.DoubleShootingMode;
+import cz.cvut.fit.niadp.mvcgame.state.RapidShootingMode;
 import cz.cvut.fit.niadp.mvcgame.state.SingleShootingMode;
 
 import java.util.ArrayList;
@@ -85,6 +86,8 @@ public class CannonA extends AbsCannon {
         if (shootingMode instanceof SingleShootingMode) {
             shootingMode = DOUBLE_SHOOTING_MODE;
         } else if (shootingMode instanceof DoubleShootingMode) {
+            shootingMode = RAPID_SHOOTING_MODE;
+        } else if (shootingMode instanceof RapidShootingMode) {
             shootingMode = SINGLE_SHOOTING_MODE;
         }
     }
