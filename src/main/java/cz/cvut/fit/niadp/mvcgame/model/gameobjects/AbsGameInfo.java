@@ -20,16 +20,14 @@ public abstract class AbsGameInfo extends GameObject {
 
     public String getInfo() {
         return "NI-ADP Game Info and Controls\n" +
-                "=========================\n" +
-                "Move Up - " + UP_KEY + " | " + "Move Down - " + DOWN_KEY + "\n" +
-                "Shoot - " + SHOOT_KEY + " | " + "Undo - " + UNDO_LAST_COMMAND + "\n" +
-                "Save - " + STORE_GAME_SNAPSHOT_KEY + " | " + "Load - " + RESTORE_GAME_SNAPSHOT_KEY + "\n" +
-                "Angle: " + Math.round(Math.toDegrees(model.getCannon().getAngle()) * -100.0) / 100.0 + "% - " + AIM_UP_KEY + " / " + AIM_DOWN_KEY + "\n" +
-                "Power: " + model.getCannon().getPower() + " - " + POWER_UP_KEY + " / " + POWER_DOWN_KEY + "\n" +
-                "Shooting mode: " + model.getShootingMode().getName() + " - " + TOGGLE_SHOOTING_MODE_KEY + "\n" +
-                "Moving mode: " + model.getMovingStrategy().getName() + " - " + TOGGLE_MOVING_STRATEGY_KEY + "\n" +
-                "Score: " + model.getScore() + " - " + "Missiles Fired: " + model.getCannon().getMissilesFired() + "\n" +
-                "Exit - " + EXIT_KEY + "\n";
+                "===================================\n" +
+                "Move Up - " + UP_KEY + " | " + "Move Down - " + DOWN_KEY + " | " + "Shoot - " + SHOOT_KEY + "\n" +
+                "Undo - " + UNDO_LAST_COMMAND + " | " + "Save - " + STORE_GAME_SNAPSHOT_KEY + " | " + "Load - " + RESTORE_GAME_SNAPSHOT_KEY + " | " + "Exit - " + EXIT_KEY + "\n" +
+                "Angle: " + Math.round(Math.toDegrees(model.getCannon().getAngle()) * -100.0) / 100.0 + "% (+" + AIM_UP_KEY + " / -" + AIM_DOWN_KEY + ")\n" +
+                "Power: " + model.getCannon().getPower() + " (+" + POWER_UP_KEY + " / -" + POWER_DOWN_KEY + ")\n" +
+                "Shooting mode: " + model.getShootingMode().getName() + " (" + TOGGLE_SHOOTING_MODE_KEY + ")\n" +
+                "Moving mode: " + model.getMovingStrategy().getName() + " (" + TOGGLE_MOVING_STRATEGY_KEY + ")\n" +
+                "Score: " + model.getScore() + " | " + "Missiles Fired: " + model.getCannon().getMissilesFired() + " | " + "Moves Made: " + model.getCannon().getMoveCount() + "\n";
     }
 
     @Override

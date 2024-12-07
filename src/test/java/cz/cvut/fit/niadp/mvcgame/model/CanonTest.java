@@ -61,5 +61,6 @@ public class CanonTest {
         Assert.assertEquals(INIT_ANGLE - ANGLE_STEP, cannon.getAngle(), 0.001);
         cannon.aimDown();
         Assert.assertEquals(INIT_ANGLE, cannon.getAngle(), 0.001);
+        Assert.assertEquals(4, cannon.getMoveCount());
     }
 }

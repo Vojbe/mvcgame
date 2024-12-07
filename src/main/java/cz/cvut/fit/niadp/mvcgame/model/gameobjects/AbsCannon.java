@@ -13,6 +13,7 @@ public abstract class AbsCannon extends GameObject implements IPrototype {
     protected double angle;
     protected int power;
     protected int missilesFired;
+    protected int moveCount;
     protected IShootingMode shootingMode;
     protected static final IShootingMode SINGLE_SHOOTING_MODE = new SingleShootingMode();
     protected static final IShootingMode DOUBLE_SHOOTING_MODE = new DoubleShootingMode();
@@ -50,6 +51,10 @@ public abstract class AbsCannon extends GameObject implements IPrototype {
 
     public int getMissilesFired() {
         return missilesFired;
+    }
+
+    public int getMoveCount() {
+        return moveCount;
     }
 
     @Override

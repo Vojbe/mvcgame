@@ -20,7 +20,7 @@ public final class MvcGameConfig {
     public static final int MIN_POWER = 1;
     public static final int MAX_POWER = 50;
     public static final int HIT_RANGE = 30;
-    public static final long COLLISION_LIFETIME = 1500;
+    public static final long COLLISION_LIFETIME = 1000;
     public static final int BIG_ENEMY_GROUP_SIZE = 15;
     public static final int SMALL_ENEMY_GROUP_SIZE = 5;
 }

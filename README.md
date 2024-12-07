@@ -2,6 +2,13 @@
 
 Semestrální práce v rámci předmětu NI-ADP
 
+```bash
+./gradlew run
+./gradlew test
+./gradlew check
+./gradlew sonar
+```
+
 ## Patterny navíc
 
 - Iterator: měnění strategie pohybu střely
@@ -13,7 +20,7 @@ Semestrální práce v rámci předmětu NI-ADP
 - Obtížní nepřátelé, které je nutné trefit dvakrát
 - Oscilující strategie pohybu střely
 - Rapidní mód střelby
-- Počítání skóre
+- Počítání skóre, provedených pohybů a vystřelených střel
 - Dva typy armád nepřátel - normální a silnější
 
 ## Nepovinná část

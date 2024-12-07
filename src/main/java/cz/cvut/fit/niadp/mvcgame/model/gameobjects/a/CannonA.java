@@ -24,6 +24,7 @@ public class CannonA extends AbsCannon {
         angle = INIT_ANGLE;
         power = INIT_POWER;
         missilesFired = 0;
+        moveCount = 0;
         shootingMode = SINGLE_SHOOTING_MODE;
         shootingBatch = new ArrayList<>();
     }
@@ -34,6 +35,7 @@ public class CannonA extends AbsCannon {
         angle = cannonA.angle;
         power = cannonA.power;
         missilesFired = cannonA.missilesFired;
+        moveCount = cannonA.moveCount;
         shootingMode = cannonA.shootingMode;
         shootingBatch = new ArrayList<>();
     }
@@ -41,11 +43,13 @@ public class CannonA extends AbsCannon {
     @Override
     public void moveUp() {
         move(new Vector(0, -1 * MOVE_STEP));
+        moveCount++;
     }
 
     @Override
     public void moveDown() {
         move(new Vector(0, MOVE_STEP));
+        moveCount++;
     }
 
     @Override
@@ -64,11 +68,13 @@ public class CannonA extends AbsCannon {
     @Override
     public void aimUp() {
         angle -= ANGLE_STEP;
+        moveCount++;
     }
 
     @Override
     public void aimDown() {
         angle += ANGLE_STEP;
+        moveCount++;
     }
 
     @Override
